@@ -3,7 +3,7 @@ import argparse
 
 from game import Board
 from game import Piece
-from game.player import HumanPlayer, AIPlayer, TerminalPlayer, LLMPlayer, LLMType
+from game.player import HumanPlayer, AIPlayer, TerminalPlayer, GeminiPlayer
 from interface import SerialCom, SequenceRunner
 from computer_vision import ComputerVision, BoardGenerator
 from data_structures.sequence import Sequence, Command
@@ -80,9 +80,9 @@ def main(args):
 def getPlayer(arg: str, color: str):
     arg = arg.lower()
     if arg[0:2] == "ai":
-        return AIPlayer(int(arg[2]), color)
+        return AIPlayer(int(arg[2:]), color)
     elif arg == "gemini":
-        return LLMPlayer(LLMType.GOOGLE, color)
+        return GeminiPlayer(color)
     elif arg == "human":
         return HumanPlayer(color)
     elif arg == "terminal":

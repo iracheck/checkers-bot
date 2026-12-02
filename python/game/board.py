@@ -292,8 +292,20 @@ class Board:
     # overrides    
     def __str__(self):
         board_str = ""
+        # Column numbers
+        for x in range(len(self.matrix[0]) + 1):
+            thisX = x - 1
+
+            if thisX == -1:
+                thisX = " "
+
+            board_str += f"{thisX:^4} "
+        board_str += "\n"
+
         for y, row in enumerate(self.matrix):
+            board_str += f"{y:^4}"
             for x, piece in enumerate(row):
+
                 if isinstance(piece, Piece):
                     board_str += str(piece) + " "
                 elif not self.is_unplayable_space(x, y):

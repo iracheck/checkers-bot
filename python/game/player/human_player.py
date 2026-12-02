@@ -6,6 +6,8 @@ class HumanPlayer(Player):
     def __init__(self, color="W"):
         super().__init__(color=color)
 
+        return NotImplementedError()
+
     def get_move(self, board: Board, turn: int) -> Move:
         return None
 
