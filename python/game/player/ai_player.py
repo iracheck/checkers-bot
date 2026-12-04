@@ -13,8 +13,8 @@ class AIPlayer(Player):
         self.last_kill_time = 0
         self.num_turns = 0
 
-        if self.difficulty >= 47:
-            print("For performance reasons, difficulty (recursion depth) values around or over 50 are not recommended.")
+        if self.difficulty > 10:
+            print("For performance reasons, difficulty (recursion depth) values over 10 are not recommended.")
 
     def get_move(self, board: Board, num_turns: int) -> Move:
         '''Get move function that is required by the game in order to get the players' next move'''
@@ -140,11 +140,11 @@ class AIPlayer(Player):
         score_from_num_moves = 0
 
         moves = board.get_every_legal(self.color)
-        for move in moves:
-            for option in move:
-                score_from_num_moves += 0.02
 
-        score = score_from_center + score_from_pieces + score_from_num_moves + random.uniform(-0.25, 0.25)
+        for options in moves.values():
+            score_from_num_moves += len(options) * 0.02
+
+        score = score_from_center + score_from_pieces + score_from_num_moves
 
         return score
 

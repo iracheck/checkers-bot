@@ -9,5 +9,6 @@ class HumanPlayer(Player):
         return NotImplementedError()
 
     def get_move(self, board: Board, turn: int) -> Move:
+        #TODO: waits for camrea input
         return None
 
